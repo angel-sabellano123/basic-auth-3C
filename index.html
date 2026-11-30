@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <aside class="brand-panel">
+    <h2>One portal, three levels of access</h2>
+    <p>Sign in to open the dashboard that matches your role. You only see what your role allows.</p>
+    <ul class="role-list">
+      <li><strong>Admin</strong>Manages accounts, reports, and settings</li>
+      <li><strong>Staff</strong>Handles tasks and views user records</li>
+      <li><strong>User</strong>Views their own profile and activity</li>
+    </ul>
+  </aside>
+
+  <main class="form-panel">
+    <div class="card">
+      <h1>Login</h1>
+      <p class="subtitle">Enter your account details to continue.</p>
+      <form id="login-form">
+        <p>
+          <label>
+            Username
+            <input id="username" name="username" autocomplete="username" required>
+          </label>
+        </p>
+        <p>
+          <label>
+            Password
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+        </p>
+        <button type="submit">Login</button>
+      </form>
+      <p id="message" role="status"></p>
+
+      <div class="demo">
+        <h3>Demo accounts (click to fill in)</h3>
+        <div class="demo-buttons">
+          <button type="button" data-user="admin" data-pass="admin123">Admin</button>
+          <button type="button" data-user="staff" data-pass="staff123">Staff</button>
+          <button type="button" data-user="user" data-pass="user123">User</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    const savedSession = getSession();
+    if (savedSession) {
+      openDashboard(savedSession.role);
+    }
+
+    function openDashboard(role) {
+      if (role === "admin") {
+        window.location.href = "dashboard/admin-dashboard.html";
+      } else if (role === "staff") {
+        window.location.href = "dashboard/staff-dashboard.html";
+      } else {
+        window.location.href = "dashboard/user-dashboard.html";
+      }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      // Keep the form from reloading the page.
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const session = login(username, password);
+      const message = document.getElementById("message");
+
+      if (session) {
+        openDashboard(session.role);
+      } else {
+        message.textContent = "Invalid username or password.";
+      }
+    });
+
+    // Demo buttons only fill in the form; the person still clicks Login.
+    document.querySelectorAll(".demo-buttons button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        document.getElementById("username").value = button.dataset.user;
+        document.getElementById("password").value = button.dataset.pass;
+      });
+    });
+  </script>
+</body>
+</html>

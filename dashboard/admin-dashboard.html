@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><strong>Access Portal</strong><span>Admin</span></div>
+      <nav class="nav" aria-label="Admin navigation">
+        <a class="nav-link" href="#overview">Overview</a>
+      </nav>
+      <button id="logout" class="btn-outline" type="button">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar"><button id="menu-toggle" class="menu-toggle" type="button">Menu</button></div>
+
+      <section class="welcome">
+        <p class="role-badge">Role: admin</p>
+        <h1>Welcome to the Admin Dashboard</h1>
+        <p>Signed in as <strong data-session="name"></strong> (<span data-session="username"></span>)</p>
+      </section>
+
+      <section class="panel" id="overview">
+        <h2>Overview</h2>
+        <div class="grid">
+          <div class="card"><span class="stat-value">3</span><span class="stat-label">Registered accounts</span></div>
+          <div class="card"><span class="stat-value">3</span><span class="stat-label">Active roles</span></div>
+          <div class="card"><span class="stat-value">12</span><span class="stat-label">Logins this week</span></div>
+        </div>
+        <div class="card">
+          <h2>Admin features</h2>
+          <ul class="feature-list">
+            <li>Manage user accounts</li>
+            <li>View system reports</li>
+            <li>Change system settings</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel" id="users" hidden>
+        <h2>Manage users</h2>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Alex Admin</td><td>admin</td><td><span class="tag">Admin</span></td><td><span class="tag ok">Active</span></td></tr>
+              <tr><td>Sam Staff</td><td>staff</td><td><span class="tag">Staff</span></td><td><span class="tag ok">Active</span></td></tr>
+              <tr><td>Uma User</td><td>user</td><td><span class="tag">User</span></td><td><span class="tag ok">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="reports" hidden>
+        <h2>Reports</h2>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Report</th><th>Period</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Login activity</td><td>Last 7 days</td><td><span class="tag ok">Ready</span></td></tr>
+              <tr><td>Task completion</td><td>This month</td><td><span class="tag ok">Ready</span></td></tr>
+              <tr><td>Account changes</td><td>This month</td><td><span class="tag warn">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="settings" hidden>
+        <h2>Settings</h2>
+        <div class="card">
+          <form id="settings-form">
+            <div class="field">
+              <label for="site-name">System name</label>
+              <input id="site-name" value="Access Portal">
+            </div>
+            <div class="field">
+              <label for="timeout">Session timeout</label>
+              <select id="timeout">
+                <option>15 minutes</option>
+                <option selected>30 minutes</option>
+                <option>60 minutes</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Save settings</button>
+            <p class="note" id="settings-note" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    const session = requireRole("admin");
+    if (session) {
+      initDashboard(session);
+    }
+    document.getElementById("logout").addEventListener("click", logout);
+
+    document.getElementById("settings-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("settings-note").textContent = "Settings saved.";
+    });
+  </script>
+</body>
+</html>

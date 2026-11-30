@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard</title>
+  <link rel="stylesheet" href="../css/staff.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><strong>Access Portal</strong><span>Staff</span></div>
+      <nav class="nav" aria-label="Staff navigation">
+        <a class="nav-link" href="#overview">Overview</a>
+      </nav>
+      <button id="logout" class="btn-outline" type="button">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar"><button id="menu-toggle" class="menu-toggle" type="button">Menu</button></div>
+
+      <section class="welcome">
+        <p class="role-badge">Role: staff</p>
+        <h1>Welcome to the Staff Dashboard</h1>
+        <p>Signed in as <strong data-session="name"></strong> (<span data-session="username"></span>)</p>
+      </section>
+
+      <section class="panel" id="overview">
+        <h2>Overview</h2>
+        <div class="grid">
+          <div class="card"><span class="stat-value">3</span><span class="stat-label">Assigned tasks</span></div>
+          <div class="card"><span class="stat-value" id="done-count">1</span><span class="stat-label">Completed</span></div>
+          <div class="card"><span class="stat-value">1</span><span class="stat-label">User records to review</span></div>
+        </div>
+        <div class="card">
+          <h2>Staff features</h2>
+          <ul class="feature-list">
+            <li>View assigned tasks</li>
+            <li>Update task status</li>
+            <li>View user records</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel" id="tasks" hidden>
+        <h2>My tasks</h2>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Task</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="task-body">
+              <tr><td>Review new sign-ups</td><td>Tomorrow</td><td><span class="tag warn">Open</span></td><td><button class="btn" type="button">Mark done</button></td></tr>
+              <tr><td>Update support notes</td><td>Friday</td><td><span class="tag warn">Open</span></td><td><button class="btn" type="button">Mark done</button></td></tr>
+              <tr><td>Verify contact details</td><td>Done</td><td><span class="tag ok">Done</span></td><td>-</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="records" hidden>
+        <h2>User records</h2>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Last login</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Uma User</td><td>user</td><td>Today</td><td><span class="tag ok">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    const session = requireRole("staff");
+    if (session) {
+      initDashboard(session);
+    }
+    document.getElementById("logout").addEventListener("click", logout);
+
+    // "Mark done" buttons update the task row and the completed count.
+    document.querySelectorAll("#task-body .btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const row = button.closest("tr");
+        const tag = row.querySelector(".tag");
+        tag.textContent = "Done";
+        tag.className = "tag ok";
+        button.replaceWith(document.createTextNode("-"));
+
+        const count = document.getElementById("done-count");
+        count.textContent = Number(count.textContent) + 1;
+      });
+    });
+  </script>
+</body>
+</html>

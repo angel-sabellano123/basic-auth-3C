@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="../css/user.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><strong>Access Portal</strong><span>User</span></div>
+      <nav class="nav" aria-label="User navigation">
+        <a class="nav-link" href="#overview">Overview</a>
+
+      </nav>
+      <button id="logout" class="btn-outline" type="button">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar"><button id="menu-toggle" class="menu-toggle" type="button">Menu</button></div>
+
+      <section class="welcome">
+        <p class="role-badge">Role: user</p>
+        <h1>Welcome to the User Dashboard</h1>
+        <p>Signed in as <strong data-session="name"></strong> (<span data-session="username"></span>)</p>
+      </section>  
+
+      <section class="panel" id="overview">
+        <h2>Overview</h2>
+        <div class="grid">
+          <div class="card"><span class="stat-value">3</span><span class="stat-label">Recent activities</span></div>
+          <div class="card"><span class="stat-value">Active</span><span class="stat-label">Account status</span></div>
+        </div>
+        <div class="card">
+          <h2>User features</h2>
+          <ul class="feature-list">
+            <li>View my profile</li>
+            <li>View my own activity</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel" id="profile" hidden>
+        <h2>My profile</h2>
+        <div class="card">
+          <div class="field">
+            <label for="profile-name">Name</label>
+            <input id="profile-name" readonly>
+          </div>
+          <div class="field">
+            <label for="profile-username">Username</label>
+            <input id="profile-username" readonly>
+          </div>
+          <div class="field">
+            <label for="profile-role">Role</label>
+            <input id="profile-role" readonly>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="activity" hidden>
+        <h2>My activity</h2>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Activity</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td>Logged in</td><td>Today</td></tr>
+              <tr><td>Viewed profile</td><td>Yesterday</td></tr>
+              <tr><td>Logged in</td><td>2 days ago</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    const session = requireRole("user");
+    if (session) {
+      initDashboard(session);
+      document.getElementById("profile-name").value = session.name;
+      document.getElementById("profile-username").value = session.username;
+      document.getElementById("profile-role").value = session.role;
+    }
+    document.getElementById("logout").addEventListener("click", logout);
+  </script>
+</body>
+</html>
